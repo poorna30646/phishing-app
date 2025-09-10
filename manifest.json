@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Site & APK Safety Guard",
+  "description": "Warns about fraudulent websites and scans APKs before allowing download (uses VirusTotal / Google Safe Browsing).",
+  "version": "1.0",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Site & APK Safety Guard"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
